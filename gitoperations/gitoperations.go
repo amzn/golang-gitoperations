@@ -436,7 +436,7 @@ func Commit(exec Executor) error {
 
 // Deprecated: Push functionality should be accessed via RunSuppliedExecutableWithArgs
 func Push(exec Executor) error {
-	cmdArr := append([]string{"git", "push"})
+	cmdArr := []string{"git", "push"}
 	maybeTrace(cmdArr)
 	cmd := exec(cmdArr[0], cmdArr[1:]...)
 	return RunLoudly(cmd)
